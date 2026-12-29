@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Look-Through on Stellar</title>
+<link rel="icon" href="data:,">
+<style>
+__CSS__
+.proof{overflow-wrap:anywhere;font-size:.9375rem}
+.onchain{margin-top:44px;max-width:820px}.onchain h2{font-size:1.375rem;margin:0 0 6px}.onchain a{color:inherit;overflow-wrap:anywhere}
+button:disabled{opacity:.55;cursor:default}
+</style>
+</head>
+<body>
+<main>
+<h1>Find the hidden owner. Keep the books shut.</h1>
+<p class="lede">Someone can control a company by buying it through other companies. Look-Through adds up those stakes and proves the answer on Stellar, without publishing the people or the percentages. An investor's money is released only if nobody reaches the limit.</p>
+<p class="sim">Made-up companies. The proof made on this page is real. This page sends nothing to Stellar.</p>
+<div class="layout" style="margin-top:36px">
+  <div>
+    <div class="uppers"><section class="sheet" id="c2"></section><section class="sheet" id="c3"></section></div>
+    <div class="links" aria-hidden="true"><i></i><i></i></div>
+    <section class="sheet" id="c1"></section>
+    <div class="acts"><button id="one" class="alt">Remove Mr X from Birch</button><button id="reset" class="alt">Reset the example</button></div>
+  </div>
+  <aside>
+    <div class="law"><label for="law">Whose law?</label><select id="law"></select><p id="lawNote"></p></div>
+    <div id="verdict" class="verdict" role="status"></div>
+    <div id="detail" class="detail"></div>
+    <div class="acts"><button id="prove">Make the proof</button><button id="lie" class="alt">Try to lie</button></div>
+    <div id="proof" class="detail proof" role="status" hidden></div>
+  </aside>
+</div>
+<section class="compare">
+<h2>Same companies, different countries</h2>
+<p>Four countries where the Stellar Development Foundation reports growth. Each row uses that country's own limit.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Country</th><th scope="col">Limit</th><th scope="col">Answer</th><th scope="col">Who would be reported</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p>India's law says how to count shares held through companies. For Nigeria, Turkey and Brazil we multiply along each chain, which is our assumption. Check with a local lawyer before relying on it.</p>
+</section>
+<section class="onchain"><h2>On Stellar testnet</h2><div id="onchain"></div></section>
+<section class="limits">
+<h2>What it can't do</h2>
+<ul>
+<li>One reviewer, chosen by the companies, must see every register to make the proof. The reviewer can't fake the answer, but can leak what they saw.</li>
+<li>It can't tell if a register is false. A company secretary signs each one, and the shares must add up to 100%.</li>
+<li>Every register must use the same ID for the same person. The reviewer has to check that.</li>
+<li>Which company owns which, the money amount and the answer are public.</li>
+<li>It counts shares only, not votes, relatives acting together or private agreements.</li>
+<li>The proving keys were made on one computer for development. Real money needs keys made by many people together, and an audit.</li>
+</ul>
+</section>
+</main>
+<script type="module">__JS__</script>
+</body>
+</html>

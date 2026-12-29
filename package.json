@@ -1,0 +1,30 @@
+{
+  "name": "look-through-stellar",
+  "version": "0.1.0",
+  "description": "Prove that no hidden person controls a company, without publishing its shareholders. On Stellar.",
+  "scripts": {
+    "test": "node --test test/circuit.test.js",
+    "test:contract": "cargo test --manifest-path contract/Cargo.toml",
+    "page": "node scripts/build-page.js",
+    "start": "npx --yes serve site",
+    "testnet": "node scripts/testnet.js build/look_through.wasm"
+  },
+  "license": "GPL-3.0-only",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.2.0",
+    "snarkjs": "^0.8.1"
+  },
+  "devDependencies": {
+    "assert": "^2.1.0",
+    "buffer": "^6.0.3",
+    "circom2": "^0.2.23",
+    "esbuild": "^0.28.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.12"
+  }
+}
