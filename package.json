@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "Prove that no hidden person controls a company, without publishing its shareholders. On Stellar.",
   "scripts": {
-    "test": "node --test test/circuit.test.js",
+    "test": "node --test test/*.test.js",
     "test:contract": "cargo test --manifest-path contract/Cargo.toml",
     "page": "node scripts/build-page.js",
     "start": "npx --yes serve site",

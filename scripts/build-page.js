@@ -1,5 +1,5 @@
 // Builds site/ (for hosting) and, with --one-file, preview.html that opens by itself.
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 
 const { outputFiles } = await build({
@@ -18,5 +18,5 @@ for (const n of names) cpSync('keys/' + n, 'site/keys/' + n);
 writeFileSync('site/index.html', page(''));
 if (process.argv.includes('--one-file')) {
   const keys = Object.fromEntries(names.map((n) => [n, readFileSync('keys/' + n, 'base64')]));
-  writeFileSync('preview.html', page(`globalThis.LOOK_KEYS=${JSON.stringify(keys)};`));
+  writeFileSync('preview.html', page(`globalThis.LOOK_KEYS=${JSON.stringify(keys)};globalThis.LOOK_DEPLOYMENT=${existsSync('site/deployment.json') ? readFileSync('site/deployment.json', 'utf8') : 'null'};`));
 }

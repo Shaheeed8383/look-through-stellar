@@ -11,8 +11,9 @@ Today, finding that means sending every shareholder register to every investor. 
 | Part | State |
 |---|---|
 | Proof circuit, contract and demo page | Working, tests below |
-| Real proofs made in the browser | Working |
-| Stellar testnet | See `docs/EVIDENCE.md`. If that file is missing, it is not deployed yet |
+| Real proofs made in the browser, for companies you type in yourself | Working |
+| Results read back from the contract, with a printable certificate | Working |
+| Stellar testnet | **Deployed.** Contract [`CBF6S5LHS2QAOFTQ27R2BIAAV7QUN7KNSQE6NJLTDKPVEUFGXQEWRRLC`](https://stellar.expert/explorer/testnet/contract/CBF6S5LHS2QAOFTQ27R2BIAAV7QUN7KNSQE6NJLTDKPVEUFGXQEWRRLC). [Hidden owner found, money returned](https://stellar.expert/explorer/testnet/tx/61d16615701f46d35e4799a583a2cdbf6d6529eddff2d48187f8e1b38cfc91ef). [Nobody over the limit, money released](https://stellar.expert/explorer/testnet/tx/c236280c03e4c006d1eb6ae68d0d40ac4b7fa18eb7c9363e02822661caea29ec). Every transaction is in `docs/EVIDENCE.md` |
 | Proving keys | **Development only.** Made on one computer |
 | Security audit | None |
 | Companies and people in the demo | Made up |
@@ -81,7 +82,7 @@ Shares only. These laws also look at votes, control and other links. This is not
 
 ## Tests
 
-- `npm test`: 8 tests. The circuit must accept the true answer and refuse the false one on 120 random company structures, compared with a separate plain calculator.
+- `npm test`: 10 tests. The circuit must accept the true answer and refuse the false one on 120 random company structures, compared with a separate plain calculator. Two more cover companies typed into the page, including circles and duplicates.
 - `npm run test:contract`: 11 tests with real proofs. They cover swapped answers, proofs from other cases, missing companies, missing consent, changed registers, refunds and signatures. Checking a proof costs about 40 million instructions in the native estimate; the deployed cost may differ.
 
 ## Files
