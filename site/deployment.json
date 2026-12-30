@@ -1,0 +1,140 @@
+{
+  "network": "testnet",
+  "contract": "CBF6S5LHS2QAOFTQ27R2BIAAV7QUN7KNSQE6NJLTDKPVEUFGXQEWRRLC",
+  "token": "CDWWHYRDLMOJWAIT6WRWYSNAF7AXYACQKJRSDQUDKO2PYNYDXL37OT5L",
+  "at": "2026-12-30T10:50:33.561Z",
+  "cases": [
+    {
+      "title": "A hidden 27% owner",
+      "country": "Turkey",
+      "case": 1,
+      "status": "stopped, 1,000 back to the investor, 10 to the reviewer",
+      "tx": "61d16615701f46d35e4799a583a2cdbf6d6529eddff2d48187f8e1b38cfc91ef"
+    },
+    {
+      "title": "Nobody above 25%",
+      "country": "Turkey",
+      "case": 2,
+      "status": "cleared, 1,000 to the company, 10 to the reviewer",
+      "tx": "c236280c03e4c006d1eb6ae68d0d40ac4b7fa18eb7c9363e02822661caea29ec"
+    }
+  ],
+  "transactions": [
+    {
+      "what": "Upload the contract code",
+      "tx": "ef69e17dee6c9bf01f04b68bfe5e819a946327b5649c9bfd80140b8f9397548c"
+    },
+    {
+      "what": "Create the contract",
+      "tx": "69305f90a31fc22c0809fa0033de272cef761c89596e0dce7ea3d1135575b678"
+    },
+    {
+      "what": "Accept test dollars",
+      "tx": "888511ad0a4892993e37a6ee05b009e65401e5368efd73edcb4c5d5440e3d38c"
+    },
+    {
+      "what": "Accept test dollars",
+      "tx": "39ee75823bf5a3f5da37a3c1c4013ffaf15aaee063928f3661241f618c304de9"
+    },
+    {
+      "what": "Accept test dollars",
+      "tx": "24cfade13e65b3fb1ac8c3865364b618ea9744c4847a0981dd15618b8ff337aa"
+    },
+    {
+      "what": "Give the investor 3,000 test dollars",
+      "tx": "c4137fc64ef04f02d9db45511a433f891243069513498f0bcc038fdde50b4a63"
+    },
+    {
+      "what": "Let contracts use the test dollar",
+      "tx": "35bed2905f4bf911d57ba7c590fe9ec02ed2bad0563b5f648068a3754e183108"
+    },
+    {
+      "what": "A hidden 27% owner: add a company",
+      "tx": "4f4bbc460d82daa44a4a5e2f7d33ec66572842e61f312cf283a8f22ed8c260d2"
+    },
+    {
+      "what": "A hidden 27% owner: add a company",
+      "tx": "9498b68057e1c03f3376c00e6d0487e1eee8cb8db44e9ab0f510ecd9552c651f"
+    },
+    {
+      "what": "A hidden 27% owner: add a company",
+      "tx": "25e863fad107fac9c66d5112311409f690b9292a3af8b430cb24da4388808932"
+    },
+    {
+      "what": "A hidden 27% owner: sign a register",
+      "tx": "6510aef1ada110c3bbb642b5122a5326a22a7468fbd9a32f3e566fe0284afc50"
+    },
+    {
+      "what": "A hidden 27% owner: sign a register",
+      "tx": "ad847c00b4f49165ea311eb4fb7e76f26b7f95e32c37308496640852062ed85e"
+    },
+    {
+      "what": "A hidden 27% owner: sign a register",
+      "tx": "35bec5c0a5a1411972d04f0a4ecb646329f2db601135c49b1ca54e222b3826c2"
+    },
+    {
+      "what": "A hidden 27% owner: lock 1,000 test dollars and a 10 dollar fee",
+      "tx": "e1b09d285f75f016dffaad5c08a903b4f18106d7421f1fd2d70a3b18b188317a"
+    },
+    {
+      "what": "A hidden 27% owner: a company agrees",
+      "tx": "9aa4322e5de8aa1240d3e96b19115df771732bbd91a9cd48ee32ac9d71486e9d"
+    },
+    {
+      "what": "A hidden 27% owner: a company agrees",
+      "tx": "c51633a27c7b85b79a9913f589999a8e3517b15d0c0f5a013eda50346b970a97"
+    },
+    {
+      "what": "A hidden 27% owner: a company agrees",
+      "tx": "93c3e8d38a2e91434ad494ef5039196a730cb6980da7e3a0968c6305a1169b34"
+    },
+    {
+      "what": "A hidden 27% owner: settle with the proof",
+      "tx": "61d16615701f46d35e4799a583a2cdbf6d6529eddff2d48187f8e1b38cfc91ef"
+    },
+    {
+      "what": "Nobody above 25%: add a company",
+      "tx": "5369e27fc892d3da9c5fa9f41abef374a3a510fb76d4dd312e42975d31316de1"
+    },
+    {
+      "what": "Nobody above 25%: add a company",
+      "tx": "a21b3fcf932e27e528eadbae8f290342e451123f71672fbb1647105f8428d333"
+    },
+    {
+      "what": "Nobody above 25%: add a company",
+      "tx": "756d45a685ffe78556577b50721fec5e086ec8e9817ddd8fa7d170ef15b8f44e"
+    },
+    {
+      "what": "Nobody above 25%: sign a register",
+      "tx": "0c5df996800f5dcb0698d65a4ba4e59eca508517d572ea0e622fa1156dfe77fd"
+    },
+    {
+      "what": "Nobody above 25%: sign a register",
+      "tx": "159138c7398bbcbf4619826222ce4da8e36aabc2f32b93fbadb35ea5a2371d2f"
+    },
+    {
+      "what": "Nobody above 25%: sign a register",
+      "tx": "10f62f34a231a80a5830620ec3ac3d4a417b6f5697dccef0455c40984762bc3c"
+    },
+    {
+      "what": "Nobody above 25%: lock 1,000 test dollars and a 10 dollar fee",
+      "tx": "d89b24edf9a9ac7ae17466920f9fb0cbd7822107267451355041dbe1c10b6298"
+    },
+    {
+      "what": "Nobody above 25%: a company agrees",
+      "tx": "b3cc65b09501874d2cf17a1b43e0f91c6073d56be031fcab02ff42e302050f5b"
+    },
+    {
+      "what": "Nobody above 25%: a company agrees",
+      "tx": "5e115777203fa2c7ea782cb0927d0f78be325fffd176250fb0457f646ff995ed"
+    },
+    {
+      "what": "Nobody above 25%: a company agrees",
+      "tx": "ec6f4e7ec3dfdd7f8f9bc4a3cb2dfe8b7055a8640804f6d7879f5d7a9132b7a6"
+    },
+    {
+      "what": "Nobody above 25%: settle with the proof",
+      "tx": "c236280c03e4c006d1eb6ae68d0d40ac4b7fa18eb7c9363e02822661caea29ec"
+    }
+  ]
+}
