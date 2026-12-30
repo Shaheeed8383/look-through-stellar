@@ -8,6 +8,8 @@ Today, finding that means sending every shareholder register to every investor. 
 
 **[Try the demo](https://look-through.starkliquid.workers.dev)**. It makes a real proof in your browser and reads two finished cases from Stellar testnet.
 
+[![Watch the 68-second video](docs/video.jpg)](https://youtu.be/07d_05sIrp8)
+
 ## Status
 
 | Part | State |

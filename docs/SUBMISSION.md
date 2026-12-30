@@ -28,4 +28,4 @@ It has share rules for Nigeria, India, Turkey and Brazil. The same company can p
 
 ## Video
 
-look-through-video.mp4, 68 seconds. Upload it to YouTube and add the link to the form. It shows the star map, the real page making a proof, and the two testnet payments. The music is original.
+https://youtu.be/07d_05sIrp8 (68 seconds, original music)

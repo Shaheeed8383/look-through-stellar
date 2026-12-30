@@ -23,7 +23,12 @@ h1{font-size:clamp(1.9rem,4.2vw,3.5rem);line-height:1.1;letter-spacing:-.03em;fo
 .see input:focus-visible+span,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .seen{min-height:3.2em;max-width:44ch;margin:10px 0 0;text-shadow:0 0 10px var(--night)}
 h2{font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:0 0 8px}
-.bench{margin-top:64px}
+.bench,.film{margin-top:64px}
+.frame{margin-top:18px;border:1px solid var(--violet);aspect-ratio:16/9;background:#000}
+.frame a{display:block;position:relative;height:100%}.frame img,.frame iframe{display:block;width:100%;height:100%;border:0}
+.frame span{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;background:var(--gold);transition:transform .15s}
+.frame span:after{content:"";position:absolute;left:36px;top:27px;border-left:30px solid #1b1235;border-top:19px solid transparent;border-bottom:19px solid transparent}
+.frame a:hover span{transform:scale(1.08)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:32px;margin-top:22px;align-items:start}
 .uppers{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .sheet,.scroll,.detail,.verdict{background:var(--panel);border:1px solid var(--line)}
@@ -70,5 +75,5 @@ aside{position:sticky;top:20px}
 [hidden]{display:none!important}
 #certificate{display:none}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}aside{position:static}.hero{min-height:0}#orbit{position:relative;height:min(118vw,620px);margin:8px 0;left:50%}}
-@media(max-width:560px){main{padding:16px 16px 48px}.uppers{grid-template-columns:1fr}.see span{padding:0 14px}.hero{padding-top:28px}.compare,.onchain,.limits,.bench{margin-top:52px}}
+@media(max-width:560px){.frame span{transform:scale(.7)}main{padding:16px 16px 48px}.uppers{grid-template-columns:1fr}.see span{padding:0 14px}.hero{padding-top:28px}.compare,.onchain,.limits,.bench,.film{margin-top:52px}}
 @media print{:root{color-scheme:light}body{background:#fff}main,#sky{display:none}#certificate{display:block;padding:24px;color:#000}#certificate h1{max-width:none}#certificate th{white-space:nowrap;padding:8px 24px 8px 0;vertical-align:top}#certificate td{width:auto;text-align:left;overflow-wrap:anywhere;padding:8px 0}#certificate td,#certificate th{height:auto;border-color:#999}}

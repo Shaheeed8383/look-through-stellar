@@ -225,6 +225,18 @@ $('add').onclick = () => {
 };
 $('prove').onclick = () => run(false);
 $('lie').onclick = () => run(true);
+// YouTube loads only after a press. Without JavaScript the picture is a plain link.
+$('play').onclick = (e) => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || location.protocol === 'file:') return;
+  e.preventDefault();
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/07d_05sIrp8?autoplay=1&rel=0';
+  f.title = 'Look-Through video';
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play without it
+  $('film').replaceChildren(f);
+};
 document.addEventListener('click', (e) => {
   const { do: what, c } = e.target.dataset ?? {};
   if (what === 'line') { companies[c].lines.push({ holder: '', stake: 0 }); draw(); }
