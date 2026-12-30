@@ -6,6 +6,8 @@ Mr X owns 60% of Alder and 45% of Birch. Alder owns 30% of Northgate and Birch o
 
 Today, finding that means sending every shareholder register to every investor. Here an investor locks money in a Stellar contract, and the contract releases it only with a zero-knowledge proof that nobody reaches the limit. If somebody does, the money goes back.
 
+**[Try the demo](https://look-through.starkliquid.workers.dev)**. It makes a real proof in your browser and reads two finished cases from Stellar testnet.
+
 ## Status
 
 | Part | State |

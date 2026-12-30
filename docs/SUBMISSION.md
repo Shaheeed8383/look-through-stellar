@@ -24,7 +24,7 @@ It has share rules for Nigeria, India, Turkey and Brazil. The same company can p
 **Hidden owner found, money returned:** https://stellar.expert/explorer/testnet/tx/61d16615701f46d35e4799a583a2cdbf6d6529eddff2d48187f8e1b38cfc91ef
 **Nobody over the limit, money released:** https://stellar.expert/explorer/testnet/tx/c236280c03e4c006d1eb6ae68d0d40ac4b7fa18eb7c9363e02822661caea29ec
 **Repository:** https://github.com/Shaheeed8383/look-through-stellar
-**Demo:** add the page link
+**Demo:** https://look-through.starkliquid.workers.dev
 
 ## Video
 
