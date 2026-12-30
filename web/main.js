@@ -5,6 +5,7 @@ import { lookThrough } from '../lib/model.js';
 import { readCase } from '../lib/live.js';
 import { newSalt, prove, witness } from '../lib/prove.js';
 import { N, read } from '../lib/structure.js';
+import { layout, sky, system } from './orbit.js';
 
 globalThis.Buffer ??= Buffer;
 const $ = (id) => document.getElementById(id);
@@ -34,7 +35,6 @@ function sheet(c, i) {
 function draw() {
   $('uppers').innerHTML = companies.map((c, i) => (i ? sheet(c, i) : '')).join('');
   $('target').innerHTML = sheet(companies[0], 0);
-  $('links').hidden = companies.length !== 3;
   $('add').disabled = companies.length >= N;
   answer();
 }
@@ -53,6 +53,7 @@ function answer() {
   const s = read(companies);
   $('prove').disabled = $('lie').disabled = !!s.problem;
   $('comparison').hidden = !!s.problem;
+  if (!s.problem) map = layout(s, companies.map((x) => x.name), check(s, c));
   if (s.problem) {
     $('verdict').className = 'verdict';
     $('verdict').innerHTML = `<strong>Fix this first</strong><p>${esc(companies[s.at].name || 'Unnamed company')}: ${esc(s.problem)}</p>`;
@@ -70,6 +71,7 @@ function answer() {
     const x = check(s, k);
     return `<tr><th scope="row">${k.name}</th><td>${limitText(k)}</td><td class="${x.cleared ? 'pass' : 'bad'}">${x.cleared ? 'Clear' : 'Stopped'}</td><td>${x.over.map(([w, t]) => `${esc(s.people[w])} ${share(t)}`).join(', ') || 'Nobody'}</td></tr>`;
   }).join('');
+  redraw();
 }
 
 // Keys: built into the page for the one-file version, fetched otherwise.
@@ -118,6 +120,46 @@ async function run(lie) {
     buttons.forEach((b) => (b.disabled = false));
   }
 }
+
+// The star map
+const SEEN = {
+  all: 'The reviewer opens every register once, finds each person across all the companies, and makes the proof.',
+  stellar: 'Stellar sees which company holds which, a sealed fingerprint of each register, and the answer. Companies are only numbers there, with no people and no percentages.',
+};
+let map = null;
+let odd = false;
+let seal = 0, wanted = 0, spin = 0, last = 0;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+function size(canvas) {
+  const d = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = Math.round(w * d); canvas.height = Math.round(h * d); }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  return [ctx, w, h];
+}
+function frame(ms) {
+  const t = still.matches ? 4 : ms / 1000, step = Math.min(0.05, t - last || 0);
+  last = t;
+  spin = still.matches ? 0 : spin + step * 0.07;
+  seal = still.matches ? wanted : seal + (wanted - seal) * Math.min(1, step * 4);
+  if (still.matches || (odd = !odd)) sky(...size($('sky')), t);
+  const box = $('orbit').getBoundingClientRect();
+  if (map && box.bottom > 0 && box.top < innerHeight) {
+    const [ctx, w, h] = size($('orbit'));
+    const wide = innerWidth > 900;
+    const inner = Math.min(w, 1200);
+    const r = wide ? Math.min(inner * 0.3, h * 0.56) : w * 0.4;
+    system(ctx, map, t, { cx: wide ? w / 2 + inner * 0.2 : w / 2, cy: h * (wide ? 0.5 : 0.5), r, tilt: wide ? 0.62 : 0.92, spin: wide ? spin : spin + 1.25, seal, size: wide ? 15 : 12.5, stakes: wide ? 0.9 : 0 });
+  }
+  if (!still.matches) requestAnimationFrame(frame);
+}
+const redraw = () => still.matches && requestAnimationFrame(frame);
+document.querySelectorAll('[name=see]').forEach((i) => (i.onchange = () => { wanted = i.value === 'stellar' ? 1 : 0; $('seen').textContent = SEEN[i.value]; redraw(); }));
+document.querySelector('[name=see][value=all]').checked = true;
+$('seen').textContent = SEEN.all;
+addEventListener('resize', redraw);
+still.addEventListener('change', () => requestAnimationFrame(frame));
 
 const STORY = {
   cleared: (c) => `Nobody reaches the limit. ${money(c.amount)} went to the company and ${money(c.fee)} to the reviewer.`,
@@ -207,3 +249,4 @@ document.addEventListener('input', (e) => {
 });
 draw();
 onchain();
+document.fonts.ready.then(() => requestAnimationFrame(frame));

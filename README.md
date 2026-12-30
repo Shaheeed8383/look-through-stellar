@@ -87,6 +87,6 @@ Shares only. These laws also look at votes, control and other links. This is not
 
 ## Files
 
-`circuits/` proof rules · `contract/` Stellar contract · `lib/` shared code · `web/` page source · `site/` built page · `scripts/` keys, page and testnet · `keys/` development keys
+`circuits/` proof rules · `contract/` Stellar contract · `lib/` shared code · `web/` page source · `site/` built page (fonts: Schibsted Grotesk and Unbounded, both under the SIL Open Font License) · `scripts/` keys, page and testnet · `keys/` development keys
 
 Built for Stellar Hacks: Full Orbit. The idea first took shape as an encrypted prototype for another chain; the circuit, contract and proofs here are new. Written with AI assistance. The demo page reuses that prototype's style and plain calculator. License: GPL-3.0.

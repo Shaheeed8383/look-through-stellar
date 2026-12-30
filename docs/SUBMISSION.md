@@ -26,11 +26,6 @@ It has share rules for Nigeria, India, Turkey and Brazil. The same company can p
 **Repository:** https://github.com/Shaheeed8383/look-through-stellar
 **Demo:** add the page link
 
-## 90-second video
+## Video
 
-1. (15s) Show the three registers. "No one looks like they control Northgate."
-2. (15s) Point at the red box. "Mr X holds 27% through two companies."
-3. (20s) Press *Make the proof*, then *Try to lie*. "A false answer can't be proved."
-4. (15s) Press *Example: Mr X leaves Birch*, then show the country table. "Same company, different law, different answer."
-5. (15s) Open the testnet links: one case returned the money, one released it.
-6. (10s) "The reviewer sees the books. Stellar only sees the proof."
+look-through-video.mp4, 68 seconds. Upload it to YouTube and add the link to the form. It shows the star map, the real page making a proof, and the two testnet payments. The music is original.

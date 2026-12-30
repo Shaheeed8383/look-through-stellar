@@ -10,7 +10,7 @@ const { outputFiles } = await build({
   banner: { js: 'globalThis.process ??= { browser: true, env: {}, version: "" };' },
 });
 const js = outputFiles[0].text.replaceAll('</script', '<\\/script');
-const css = readFileSync('web/style.css', 'utf8').replace('__FONT__', readFileSync('web/font.woff2', 'base64'));
+const css = readFileSync('web/style.css', 'utf8').replace('__FONT__', readFileSync('web/font.woff2', 'base64')).replace('__DISPLAY__', readFileSync('web/unbounded.woff2', 'base64'));
 const page = (extra) => readFileSync('web/index.html', 'utf8').replace('__CSS__', () => css).replace('__JS__', () => extra + js);
 const names = ['lookthrough.wasm', 'lookthrough.zkey', 'verification_key.json'];
 mkdirSync('site/keys', { recursive: true });
