@@ -30,7 +30,7 @@ npm start               # the demo page
 
 ### Put it on testnet
 
-**On GitHub, with nothing to install:** open Actions, choose *Check and deploy*, press *Run workflow*. It builds the contract, puts it on testnet, runs one stopped case and one cleared case, and saves the links in `docs/EVIDENCE.md`.
+**On GitHub, with nothing to install:** open Actions, choose *Check and deploy*, press *Run workflow*. It builds the contract, puts it on testnet, runs one stopped case and one cleared case with a test dollar it issues itself (not real USDC), and saves the links in `docs/EVIDENCE.md`.
 
 **On your computer**, with Stellar CLI 30:
 
@@ -45,10 +45,10 @@ The script makes its own throwaway accounts with free test money. It never asks 
 ## How it works
 
 1. Each company secretary signs a fingerprint (Poseidon hash) of the shareholder register, plus which lines belong to other companies.
-2. An investor opens a case: which company, which country's rule, how much money, and a deadline.
+2. An investor opens a case: which company, which country's rule, how much money, who reviews it, the reviewer's fee, and a deadline. Any Stellar token works, such as USDC.
 3. Every company involved agrees to that one case. Nobody can probe a company with question after question.
 4. A reviewer who holds the registers makes a Groth16 proof of the answer.
-5. The contract builds the question from its own records, checks the proof with Stellar's BN254 functions, and pays the company or the investor.
+5. The contract builds the question from its own records, checks the proof with Stellar's BN254 functions, and pays everyone in one transaction: 1,000 to the company or back to the investor, and 10 to the reviewer. With no proof by the deadline, the investor gets it all back.
 
 A pass stops counting when any company in it signs a new register, so other contracts can call `is_clear(case)`.
 
@@ -73,6 +73,8 @@ Shares only. These laws also look at votes, control and other links. This is not
 - A false register gives a false answer. The secretary's signature says who is responsible.
 - The same person needs the same ID in every register. The reviewer has to check that.
 - Which company owns which, the amount and the answer are public.
+- The company and the reviewer must be able to receive the chosen token. If not, a proof can't settle, and the investor takes the money back after the deadline.
+- The reviewer is paid for either answer, so the fee gives no reason to prefer one.
 - At most 4 companies per case and 6 lines per register.
 - Whoever made the development keys could forge proofs. Real use needs a public key ceremony and an audit.
 - BN254 gives about 100 bits of security.

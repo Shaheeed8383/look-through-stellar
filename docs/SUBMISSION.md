@@ -8,11 +8,11 @@
 
 Someone can control a company by buying it through other companies. To find them, an investor has to collect every shareholder register in the chain, and companies don't like handing those over.
 
-Look-Through locks the investor's money in a Soroban contract. It is released only with a zero-knowledge proof that nobody reaches the legal limit across all the companies together. If somebody does, the money goes back. The people and percentages never reach the ledger.
+Look-Through locks the investor's money in a Soroban contract. It is released only with a zero-knowledge proof that nobody reaches the legal limit across all the companies together. If somebody does, the money goes back. The reviewer who made the proof is paid in the same transaction, whatever the answer. The people and percentages never reach the ledger.
 
 It has share rules for Nigeria, India, Turkey and Brazil. The same company can pass in Turkey and be stopped in Nigeria, because the limits differ.
 
-**Stellar features used:** Soroban, BN254 proof checking and Stellar Asset Contracts.
+**Stellar features used:** Soroban, BN254 proof checking, and Stellar Asset Contracts for dollar payments, refunds and the reviewer's fee.
 
 **Who it is for:** share token issuers, private investors, and the company secretaries who prepare ownership filings.
 

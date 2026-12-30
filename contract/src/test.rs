@@ -21,6 +21,7 @@ struct World {
     cash: token::TokenClient<'static>,
     investor: Address,
     treasury: Address,
+    reviewer: Address,
     data: serde_json::Value,
 }
 
@@ -39,7 +40,8 @@ fn world(example: &str) -> World {
         app.add_company(&who(), &who(), &if i == 0 { treasury.clone() } else { who() });
     }
     let data: serde_json::Value = serde_json::from_str(include_str!("../fixtures/proofs.json")).unwrap();
-    let w = World { cash: token::TokenClient::new(&env, &asset), env, app, investor, treasury, data };
+    let reviewer = who();
+    let w = World { cash: token::TokenClient::new(&env, &asset), env, app, investor, treasury, reviewer, data };
     for i in 1..=3 {
         w.sign(example, i);
     }
@@ -53,7 +55,7 @@ impl World {
         self.app.sign_register(&company, &bytes(&self.env, c.as_str().unwrap()), &Vec::from_array(&self.env, holders));
     }
     fn open(&self, country: Country) -> u32 {
-        let id = self.app.open_case(&self.investor, &1, &country, &self.cash.address, &400, &5_000);
+        let id = self.app.open_case(&self.investor, &1, &country, &self.cash.address, &400, &10, &self.reviewer, &5_000);
         for c in 1..=3 {
             self.app.consent(&id, &c);
         }
@@ -90,11 +92,11 @@ fn hidden_owner_sends_the_money_back_in_every_country() {
     for (country, code) in NAMES {
         let w = world("hidden");
         let id = w.open(country);
-        assert_eq!(w.balances(), (600, 400, 0));
+        assert_eq!(w.balances(), (590, 410, 0));
         let (cleared, proof) = w.proof(&std::format!("hidden_{code}"));
         assert!(!cleared);
         w.app.settle(&id, &w.list(&[1, 2, 3]), &false, &proof);
-        assert_eq!(w.balances(), (1_000, 0, 0));
+        assert_eq!(w.balances(), (990, 0, 0));
         assert_eq!(w.app.case(&id).status, Status::Stopped);
         assert!(!w.app.is_clear(&id));
     }
@@ -108,7 +110,8 @@ fn the_same_company_passes_in_turkey_and_brazil_but_not_in_nigeria_or_india() {
         let (cleared, proof) = w.proof(&std::format!("open_{code}"));
         assert_eq!(cleared, matches!(country, Country::Turkey | Country::Brazil));
         w.app.settle(&id, &w.list(&[1, 2, 3]), &cleared, &proof);
-        assert_eq!(w.balances(), if cleared { (600, 0, 400) } else { (1_000, 0, 0) });
+        assert_eq!(w.balances(), if cleared { (590, 0, 400) } else { (990, 0, 0) });
+        assert_eq!(w.cash.balance(&w.reviewer), 10); // paid for a pass and for a stop
         assert_eq!(w.app.is_clear(&id), cleared);
     }
 }
@@ -125,7 +128,7 @@ fn a_proof_only_fits_its_own_question() {
         fails(w.app.try_settle(&id, &all, &true, &p), Error::BadProof);
         fails(w.app.try_settle(&id, &all, &false, &p), Error::BadProof);
     }
-    assert_eq!(w.balances(), (600, 400, 0));
+    assert_eq!(w.balances(), (590, 410, 0));
     w.app.settle(&id, &all, &true, &right);
 }
 
@@ -148,7 +151,7 @@ fn no_company_can_be_left_out_or_slipped_in() {
 #[test]
 fn every_company_must_agree_and_a_new_register_needs_a_new_yes() {
     let w = world("open");
-    let id = w.app.open_case(&w.investor, &1, &Country::Turkey, &w.cash.address, &400, &5_000);
+    let id = w.app.open_case(&w.investor, &1, &Country::Turkey, &w.cash.address, &400, &0, &w.reviewer, &5_000);
     let (_, p) = w.proof("open_TR");
     let all = w.list(&[1, 2, 3]);
     w.app.consent(&id, &1);
@@ -182,6 +185,7 @@ fn money_comes_back_after_the_deadline_and_only_once() {
     w.env.ledger().set_timestamp(5_001);
     w.app.cancel(&id);
     assert_eq!(w.balances(), (1_000, 0, 0));
+    assert_eq!(w.cash.balance(&w.reviewer), 0);
     let (_, p) = w.proof("open_TR");
     fails(w.app.try_cancel(&id), Error::CaseClosed);
     fails(w.app.try_consent(&id, &1), Error::CaseClosed);
@@ -204,7 +208,7 @@ fn only_the_right_person_can_sign() {
     w.env.mock_auths(&[MockAuth { address: &stranger, invoke: &sign }]);
     assert!(w.app.try_sign_register(&1, &c, &holders).is_err());
     assert!(w.app.try_consent(&id, &1).is_err());
-    assert!(w.app.try_open_case(&w.investor, &1, &Country::Turkey, &w.cash.address, &1, &5_000).is_err());
+    assert!(w.app.try_open_case(&w.investor, &1, &Country::Turkey, &w.cash.address, &1, &0, &w.reviewer, &5_000).is_err());
     let secretary = w.app.company(&1).secretary;
     w.env.mock_auths(&[MockAuth { address: &secretary, invoke: &sign }]);
     w.app.sign_register(&1, &c, &holders);
@@ -219,9 +223,13 @@ fn bad_inputs_are_refused() {
     fails(w.app.try_sign_register(&1, &c, &w.list(&[9, 0, 0, 0, 0, 0])), Error::NoSuchCompany);
     fails(w.app.try_sign_register(&1, &bytes(&w.env, &"00".repeat(32)), &w.list(&[0; 6])), Error::BadRegister);
     let open = |amount: i128, end: u64| {
-        w.app.try_open_case(&w.investor, &1, &Country::Turkey, &w.cash.address, &amount, &end)
+        w.app.try_open_case(&w.investor, &1, &Country::Turkey, &w.cash.address, &amount, &0, &w.reviewer, &end)
     };
     fails(open(0, 5_000), Error::BadAmount);
+    for fee in [-1, i128::MAX] {
+        let r = w.app.try_open_case(&w.investor, &1, &Country::Turkey, &w.cash.address, &400, &fee, &w.reviewer, &5_000);
+        fails(r, Error::BadAmount);
+    }
     fails(open(1, 1_000), Error::BadDeadline);
     fails(open(1, 1_001 + 60 * 86_400), Error::BadDeadline);
 }

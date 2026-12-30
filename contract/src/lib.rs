@@ -82,6 +82,9 @@ pub struct Case {
     pub country: Country,
     pub token: Address,
     pub amount: i128,
+    /// Paid to the reviewer when a proof is accepted, whatever the answer. Same token.
+    pub fee: i128,
+    pub reviewer: Address,
     /// Unix time after which the investor can take the money back.
     pub deadline: u64,
     pub status: Status,
@@ -186,7 +189,8 @@ impl LookThrough {
         RegisterSigned { company, version: c.version }.publish(&env);
     }
 
-    /// The investor locks money against one question about one company.
+    /// The investor locks money against one question about one company, plus a fee for the reviewer who answers it.
+    #[allow(clippy::too_many_arguments)]
     pub fn open_case(
         env: Env,
         investor: Address,
@@ -194,12 +198,15 @@ impl LookThrough {
         country: Country,
         token: Address,
         amount: i128,
+        fee: i128,
+        reviewer: Address,
         deadline: u64,
     ) -> u32 {
         investor.require_auth();
-        if amount <= 0 {
-            panic_with_error!(&env, Error::BadAmount);
-        }
+        let total = match amount.checked_add(fee) {
+            Some(t) if amount > 0 && fee >= 0 => t,
+            _ => panic_with_error!(&env, Error::BadAmount),
+        };
         let now = env.ledger().timestamp();
         // At most 60 days, so the case cannot outlive its storage.
         if deadline <= now || deadline > now + 60 * 86_400 {
@@ -208,7 +215,7 @@ impl LookThrough {
         if Self::company(env.clone(), target).version == 0 {
             panic_with_error!(&env, Error::NoRegister);
         }
-        token::TokenClient::new(&env, &token).transfer(&investor, env.current_contract_address(), &amount);
+        token::TokenClient::new(&env, &token).transfer(&investor, env.current_contract_address(), &total);
         let id = next(&env, &Key::Cases);
         let case = Case {
             investor,
@@ -216,6 +223,8 @@ impl LookThrough {
             country,
             token,
             amount,
+            fee,
+            reviewer,
             deadline,
             status: Status::Open,
             companies: Vec::new(&env),
@@ -238,7 +247,7 @@ impl LookThrough {
         Consented { case, company }.publish(&env);
     }
 
-    /// Ends a case with a proof. `companies` lists the target first, and every company after all the companies it holds
+    /// Ends a case with a proof: pays the company or refunds the investor, and pays the reviewer, all at once. `companies` lists the target first, and every company after all the companies it holds
     /// shares in. Anyone may send it: only somebody holding every register can make the proof, and it only fits the truth.
     pub fn settle(env: Env, case: u32, companies: Vec<u32>, cleared: bool, proof: Proof) {
         let mut k = open(&env, case);
@@ -251,11 +260,14 @@ impl LookThrough {
         k.versions = versions;
         save(&env, &Key::Case(case), &k);
         let to = if cleared { Self::company(env.clone(), k.target).treasury } else { k.investor.clone() };
-        pay(&env, &k, &to);
+        pay(&env, &k, &to, k.amount);
+        if k.fee > 0 {
+            pay(&env, &k, &k.reviewer, k.fee);
+        }
         CaseEnded { case, status: k.status }.publish(&env);
     }
 
-    /// The investor's money back after the deadline, when no proof came. Anyone may call it.
+    /// The investor's money and the fee back after the deadline, when no proof came. Anyone may call it.
     pub fn cancel(env: Env, case: u32) {
         let mut k = open(&env, case);
         if env.ledger().timestamp() <= k.deadline {
@@ -263,7 +275,7 @@ impl LookThrough {
         }
         k.status = Status::Cancelled;
         save(&env, &Key::Case(case), &k);
-        pay(&env, &k, &k.investor);
+        pay(&env, &k, &k.investor, k.amount + k.fee);
         CaseEnded { case, status: k.status }.publish(&env);
     }
 
@@ -313,8 +325,8 @@ fn open(env: &Env, case: u32) -> Case {
     k
 }
 
-fn pay(env: &Env, k: &Case, to: &Address) {
-    token::TokenClient::new(env, &k.token).transfer(&env.current_contract_address(), to, &k.amount);
+fn pay(env: &Env, k: &Case, to: &Address, amount: i128) {
+    token::TokenClient::new(env, &k.token).transfer(&env.current_contract_address(), to, &amount);
 }
 
 /// Builds the public half of the proof from what is on the ledger, so the sender cannot choose the question.
